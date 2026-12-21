@@ -14,6 +14,8 @@ const blog = defineCollection({
     draft: z.boolean().default(false),
     toc: z.boolean().default(true),
     ogImage: z.string().optional(),
+    // If set, the Notes index links straight here (new tab) instead of to the post page.
+    externalUrl: z.url().optional(),
   }),
 });
 

@@ -1,0 +1,36 @@
+---
+// A video "card" that links out to the host site in a new tab, for talks that
+// can't be embedded (e.g. Vimeo domain-restricted). Same 16:9 box as Video.astro
+// so the two are interchangeable; the external-link icon and host label make it
+// clear the click leaves this site.
+interface Props {
+  href: string;
+  title: string;
+  host: string; // display name of the destination, e.g. "GitNation"
+}
+
+const { href, title, host } = Astro.props;
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="video-link group not-prose relative my-8 flex aspect-video flex-col items-center justify-center gap-4 overflow-hidden rounded-xl border border-white/[0.08] bg-gradient-to-br from-white/[0.05] to-white/[0.01] px-6 text-center no-underline transition-colors duration-150 hover:bg-white/[0.06]"
+>
+  <span class="flex h-16 w-16 items-center justify-center rounded-full border border-white/20 bg-white/[0.06] text-white/80 transition-transform duration-150 group-hover:scale-105 group-hover:text-white">
+    <svg viewBox="0 0 24 24" fill="currentColor" class="ml-1 h-7 w-7" aria-hidden="true">
+      <path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l10.86-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z" />
+    </svg>
+  </span>
+
+  <span class="max-w-xl text-[15px] font-medium text-white/85 transition-colors group-hover:text-white">{title}</span>
+
+  <span class="flex items-center gap-1.5 text-sm text-white/50 transition-colors group-hover:text-white/70">
+    Watch on {host}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5" aria-hidden="true">
+      <path d="M7 17 17 7M8 7h9v9" />
+    </svg>
+    <span class="sr-only">(opens in a new tab)</span>
+  </span>
+</a>
