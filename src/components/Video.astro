@@ -1,23 +1,17 @@
 ---
-// A plain YouTube or Vimeo embed. youtube-nocookie avoids tracking cookies until
-// played, Vimeo's dnt=1 does the same, and loading="lazy" defers the iframe until
-// it nears the viewport.
+// A plain YouTube embed. youtube-nocookie avoids tracking cookies until played,
+// and loading="lazy" defers the iframe until it nears the viewport.
 interface Props {
-  id: string; // YouTube or Vimeo video id
+  id: string; // YouTube video id
   title: string;
-  provider?: "youtube" | "vimeo";
 }
 
-const { id, title, provider = "youtube" } = Astro.props;
-const src =
-  provider === "vimeo"
-    ? `https://player.vimeo.com/video/${id}?dnt=1`
-    : `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
+const { id, title } = Astro.props;
 ---
 
 <div class="not-prose my-8 aspect-video overflow-hidden rounded-xl border border-white/[0.08] bg-black">
   <iframe
-    src={src}
+    src={`https://www.youtube-nocookie.com/embed/${id}?rel=0`}
     title={title}
     loading="lazy"
     allow="encrypted-media; picture-in-picture; fullscreen"

@@ -29,7 +29,8 @@ function formatDate(date: Date) {
         {posts.map((post) => (
           <li>
             <a
-              href={`/notes/${post.id}`}
+              href={post.data.externalUrl ?? `/notes/${post.id}`}
+              {...(post.data.externalUrl ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               class="group grid grid-cols-[1fr_auto] gap-6 items-baseline py-[18px] px-4 rounded-xl border border-white/[0.06] transition-colors duration-150 hover:bg-white/[0.03] hover:border-white/[0.12] active:bg-white/[0.05]"
             >
               <div>
@@ -37,6 +38,14 @@ function formatDate(date: Date) {
                   {post.data.title}
                   {post.data.tags.includes("video") && (
                     <span class="ml-2 align-middle rounded border border-white/[0.12] px-1.5 py-px font-mono text-[10px] uppercase tracking-wider text-white/40 group-hover:text-white/60 transition-colors">Video</span>
+                  )}
+                  {post.data.externalUrl && (
+                    <>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-1.5 inline-block h-3.5 w-3.5 align-middle text-white/30 group-hover:text-white/60 transition-colors" aria-hidden="true">
+                        <path d="M7 17 17 7M8 7h9v9" />
+                      </svg>
+                      <span class="sr-only">(opens in a new tab)</span>
+                    </>
                   )}
                 </div>
                 <div class="text-sm text-white/40 mt-1 leading-relaxed group-hover:text-white/60 transition-colors">{post.data.description}</div>
