@@ -1,0 +1,39 @@
+---
+title: "Overhead 2.0 is now available"
+description: "Overhead, the AR flight spotter for iOS, rebuilt from the ground up!"
+pubDate: 2026-12-24
+tags: ["announcement", "ios", "overhead"]
+pinned: false
+toc: false
+---
+
+import { Image } from "astro:assets";
+import header from "../../assets/blog/overhead-2/header.png";
+
+<Image src={header} alt="Overhead 2.0: Look up. Know every plane. A hand holds an iPhone up to the sky showing a Delta Air Lines flight card." />
+
+One year ago, I released [**Overhead**](https://overhead.cloud). It was meant to answer a simple question: "Where's that plane going?"
+
+This was a labor of love and I had a lot of fun. It was also pretty rough around the edges. That's why I'm super excited to announce Overhead 2.0!
+
+## What's new
+
+- **A compass that actually lines up.** The #1 issue in 1.x was labels landing on the wrong plane. 2.0 locks in within seconds, stays accurate as you move, and tells you how confident it is instead of guessing.
+- **Much faster and lighter.** Deep performance optimizations cut ~130 MB of memory usage, shaved launch time down, and dropped CPU and GPU load significantly.
+- **Smoother planes.** Aircraft now fly smooth curves through turns, with banking wings and contrails that stay attached.
+- **More of the sky.** Helicopters, military, and private aircraft join commercial flights, with 3D airframe markers, ~150 airline logos in their brand colors, and support for codeshare/marketing carriers.
+- **Redesigned and now on iPad.** A new flight card with live route progress, a Log tab for your spottings, and full iPad support across all orientations.
+- **Free, with no daily limit.** Thanks to a completely rebuilt backend, the 10-minute daily AR cap from 1.x is gone. Still no account required, no stored location history, and your spottings sync through your own iCloud.
+
+## Deep dives coming soon
+
+Building 2.0 turned into two fun engineering rabbit holes that deserve their own posts. Over the next few weeks, I'll be writing about:
+
+1. **The backend:** How every user shares a single planet-wide fetch from [airplanes.live](https://airplanes.live) per tick using Cloudflare Durable Objects and edge caches, and why that made dropping the daily limit possible.
+2. **The compass:** Why ARKit + iOS compasses drift so badly, and how I built a heading filter that knows when it's wrong.
+
+## Try it out
+
+You can grab Overhead 2.0 on the [**App Store**](https://apps.apple.com/us/app/overhead-ar-flight-spotter/id6756974929) or learn more at [**overhead.cloud**](https://overhead.cloud).
+
+Special thanks to [airplanes.live](https://airplanes.live) for the flight data that powers 2.0! It's a huge part of why planes are finally where they're supposed to be.

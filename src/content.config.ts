@@ -3,7 +3,12 @@ import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
 const blog = defineCollection({
-  loader: glob({ pattern: "**/*.mdx", base: "./src/content/blog" }),
+  // Keep the filename as the id verbatim: the default slugifier would turn "overhead-2.0" into "overhead-20".
+  loader: glob({
+    pattern: "**/*.mdx",
+    base: "./src/content/blog",
+    generateId: ({ entry }) => entry.replace(/\.mdx$/, ""),
+  }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
